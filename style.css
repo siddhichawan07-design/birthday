@@ -1,0 +1,285 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* SCENES BASE */
+.scene {
+  position: fixed;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.5s ease;
+  transform: scale(0.98);
+}
+
+.scene.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+}
+
+/* ================= LOCK ================= */
+
+#lock {
+  background: linear-gradient(135deg, #ff9a9e, #ff4d6d);
+  color: white;
+}
+
+/* floating hearts */
+#lock::before {
+  content: "💖 💕 💗 💓 💞 💘";
+  position: absolute;
+  font-size: 22px;
+  opacity: 0.25;
+  animation: floatHearts 6s linear infinite;
+}
+
+@keyframes floatHearts {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-100vh); }
+}
+
+/* image bounce */
+.cover {
+  width: 70%;
+  max-width: 250px;
+  border-radius: 15px;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* shake wrong password */
+.shake {
+  animation: shake 0.3s;
+}
+@keyframes shake {
+  0%{ transform: translateX(0); }
+  25%{ transform: translateX(-6px); }
+  50%{ transform: translateX(6px); }
+  75%{ transform: translateX(-6px); }
+  100%{ transform: translateX(0); }
+}
+
+input {
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  margin: 10px;
+  font-size: 16px;
+}
+
+/* ================= BUTTON ================= */
+
+button {
+  padding: 12px 20px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: #ff4d6d;
+  color: white;
+  transition: 0.2s;
+}
+
+button:hover {
+  background: #e8435f;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* ================= CHAT ================= */
+
+#chat {
+  background: #0b141a;
+}
+
+.chat-container {
+  width: 100%;
+  max-width: 400px;
+  height: 80vh;
+  background: #0b141a;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chat-header {
+  padding: 12px;
+  background: #202c33;
+  color: white;
+  font-weight: bold;
+}
+
+.chat-box {
+  flex: 1;
+  padding: 10px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* messages */
+.msg {
+  padding: 10px;
+  margin: 5px;
+  border-radius: 10px;
+  max-width: 70%;
+  font-size: 14px;
+  animation: fadeIn 0.3s ease;
+}
+
+.left {
+  background: #202c33;
+  color: white;
+  align-self: flex-start;
+}
+
+.right {
+  background: #ff4d6d;
+  color: white;
+  align-self: flex-end;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* typing dots */
+.typing {
+  display: flex;
+  gap: 5px;
+  margin: 5px;
+}
+
+.typing span {
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  animation: blink 1s infinite;
+}
+
+.typing span:nth-child(2){ animation-delay: 0.2s; }
+.typing span:nth-child(3){ animation-delay: 0.4s; }
+
+@keyframes blink {
+  0%,100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* ================= MEMORY ================= */
+
+#memory {
+  background: linear-gradient(135deg, #ffecd2, #886458);
+  color: #1f1f1f;
+}
+
+/* container */
+.memory-box {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  max-width: 700px;
+  transition: 0.5s;
+}
+
+/* image */
+.memory-box img {
+  width: 32vw;
+  max-width: 340px;
+  min-width: 180px;
+
+  border-radius: 12px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+
+  object-fit: cover;
+}
+
+/* text */
+.memory-box div {
+  max-width: 250px;
+  font-size: 16px;
+}
+
+/* alternate */
+.reverse {
+  flex-direction: row-reverse;
+}
+
+/* space between photo section and next button */
+#memory button {
+  margin-top: 40px;
+}
+
+/* ================= LETTER ================= */
+
+#letter {
+  background: black;
+}
+
+.letter {
+  background: white;
+  color: #1f1f1f;
+  padding: 20px;
+  border-radius: 12px;
+  max-width: 320px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  animation: unfold 0.6s forwards;
+  transform-origin: top;
+}
+
+@keyframes unfold {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+/* ================= GLOBAL EFFECT ================= */
+
+.scene.active {
+  box-shadow: inset 0 0 100px rgba(0,0,0,0.2);
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 600px) {
+
+  .memory-box {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .memory-box img {
+    width: 160px;
+  }
+
+  .chat-container {
+    height: 85vh;
+  }
+}
+
+@media (max-width: 600px){
+
+  .memory-box img{
+    width: 75vw;
+    max-width: 280px;
+  }
+
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday❤️</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<!-- LOCK -->
+<section id="lock" class="scene active">
+  <img src="cover.gif" class="cover">
+  <h2>Enter password🔐</h2>
+  <h6>HINT: Your Birthdate</h6>
+  <input id="pass" type="password" placeholder="Enter code">
+  <button onclick="check()">Unlock</button>
+</section>
+
+<!-- CHAT -->
+<section id="chat" class="scene">
+  <div class="chat-container">
+    <div class="chat-header">STORY</div>
+    <div id="chatBox" class="chat-box"></div>
+  </div>
+</section>
+
+<!-- MEMORY -->
+<section id="memory" class="scene memory">
+  
+  <div id="memoryContainer" class="memory-box">
+    <img id="memoryImg" src="image1.png">
+    <div id="memoryText">We started with something simple...</div>
+  </div>
+
+  <button onclick="nextMemory()">Next❤️</button>
+
+</section>
+
+<!-- LETTER -->
+<section id="letter" class="scene">
+  <div class="letter">
+    <h2>For You💌</h2>
+    <p>
+      From the beginning till now...  
+      every moment with you has been special.
+      Gone through every part
+      happy, sad and also naughty moments.
+      This is just a small part of our story❤️.
+      Thank you baby for being with me everytime
+      for giving me courage, listening my nonsense😅
+      and most thanks for changing yourself
+      and completing my wishes.
+      Sorry baby for the moments I have created problems for our relationship.
+      I am really thankful to have you in my life✨.
+      Many many happy returns of the day baby🥳.
+      May all your dreams come true😊
+      I'll try to make them true☺️.
+      Love you soooooo much baby❤️😘.
+    </p>
+  </div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
